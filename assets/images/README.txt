@@ -1,0 +1,1 @@
+Colocar aquí ilustraciones originales y autorizadas de los personajes y escenarios.\n

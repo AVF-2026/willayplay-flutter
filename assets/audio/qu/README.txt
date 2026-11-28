@@ -1,0 +1,1 @@
+Reservado para la adaptación validada y las grabaciones en quechua de Cajamarca. No colocar traducciones no verificadas.\n
