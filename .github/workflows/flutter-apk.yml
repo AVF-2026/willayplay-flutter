@@ -1,0 +1,48 @@
+name: Compilar WillayPlay Flutter APK
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-android:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar el código
+        uses: actions/checkout@v4
+
+      - name: Configurar Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Instalar Flutter estable
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Comprobar Flutter
+        run: flutter --version
+
+      - name: Crear estructura nativa Android
+        run: flutter create --platforms=android .
+
+      - name: Descargar dependencias
+        run: flutter pub get
+
+      - name: Compilar APK de prueba
+        run: flutter build apk --debug
+
+      - name: Publicar APK como artefacto
+        uses: actions/upload-artifact@v4
+        with:
+          name: WillayPlay-Flutter-APK-debug
+          path: build/app/outputs/flutter-apk/app-debug.apk
+          if-no-files-found: error
+          retention-days: 14
